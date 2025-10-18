@@ -8,28 +8,21 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Custom Tailwind Config -->
+    <!-- Custom Tailwind Config - Vivan's Color Palette -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'dino-green': '#4CAF50',
-                        'sky-blue': '#2196F3',
-                        'sunset-orange': '#FF9800',
-                        'ocean-teal': '#00BCD4',
-                        'berry-purple': '#9C27B0',
-                        'carnivore-red': '#F44336',
-                        'herbivore-green': '#8BC34A',
-                        'pterosaur-blue': '#03A9F4',
-                        'marine-navy': '#006064',
-                        'cream-paper': '#FFF9E6',
-                        'light-sky': '#E3F2FD',
-                        'soft-green': '#F1F8E9',
+                        // Official Color Palette from ColorHunt
+                        'sunshine': '#FFFD8B',      // Color 1: Primary highlights, fun accents
+                        'soft-green': '#B0CE88',    // Color 2: Secondary backgrounds, success
+                        'forest': '#4C763B',        // Color 3: Primary buttons, headers
+                        'deep-forest': '#043915',   // Color 4: Text, borders, dark accents
                     },
                     fontFamily: {
-                        'dino': ['Comic Sans MS', 'Chalkboard SE', 'cursive'],
-                        'fun': ['Fredoka One', 'Arial Rounded MT Bold', 'sans-serif'],
+                        'sans': ['Poppins', 'sans-serif'],
+                        'fun': ['Fredoka One', 'cursive'],
                     },
                     borderRadius: {
                         'xl': '1rem',
@@ -46,9 +39,9 @@
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #E3F2FD 0%, #F1F8E9 100%);
+            background: linear-gradient(135deg, rgba(255, 253, 139, 0.15) 0%, rgba(176, 206, 136, 0.15) 100%);
         }
-        .dino-font {
+        .fun-font {
             font-family: 'Fredoka One', cursive;
         }
         .card-hover {
@@ -56,29 +49,35 @@
         }
         .card-hover:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 12px 24px rgba(4, 57, 21, 0.15);
         }
         .btn-glow {
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            box-shadow: 0 4px 15px rgba(76, 118, 59, 0.4);
         }
         .btn-glow:hover {
-            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+            box-shadow: 0 6px 20px rgba(76, 118, 59, 0.6);
+        }
+        .accent-glow {
+            box-shadow: 0 4px 15px rgba(255, 253, 139, 0.5);
+        }
+        .accent-glow:hover {
+            box-shadow: 0 6px 20px rgba(255, 253, 139, 0.6);
         }
     </style>
 </head>
 <body class="min-h-screen">
 
     <!-- Header -->
-    <header class="bg-gradient-to-r from-dino-green to-sky-blue text-white py-6 shadow-lg">
+    <header class="bg-gradient-to-r from-forest to-deep-forest text-white py-6 shadow-lg">
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center">
                 <div>
-                    <h1 class="text-4xl dino-font">🦖 Vivan's Dino Card Maker 🦕</h1>
+                    <h1 class="text-4xl fun-font text-sunshine">🦖 Vivan's Dino Card Maker 🦕</h1>
                     <p class="text-white/90 mt-1">Create awesome dinosaur trading cards!</p>
                 </div>
                 <div class="flex gap-3">
                     <button id="export-deck-btn"
-                            class="bg-white text-dino-green px-6 py-3 rounded-xl font-semibold hover:bg-cream-paper transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="bg-sunshine text-deep-forest px-6 py-3 rounded-xl font-semibold hover:bg-sunshine/90 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed accent-glow"
                             disabled>
                         📦 Export Deck
                     </button>
@@ -91,16 +90,16 @@
     <main class="container mx-auto px-4 py-8">
 
         <!-- Tab Navigation -->
-        <div class="bg-white rounded-2xl shadow-lg p-2 mb-6">
+        <div class="bg-white rounded-2xl shadow-lg p-2 mb-6 border-2 border-soft-green">
             <div class="flex gap-2" role="tablist">
                 <button id="tab-btn-front"
-                        class="tab-button flex-1 px-6 py-4 rounded-xl font-bold text-lg transition-all"
+                        class="tab-button flex-1 px-6 py-4 rounded-xl font-bold text-lg transition-all text-deep-forest hover:bg-soft-green/30"
                         data-tab="front"
                         role="tab">
                     🎨 Step 1: Design Front Card
                 </button>
                 <button id="tab-btn-dino"
-                        class="tab-button flex-1 px-6 py-4 rounded-xl font-bold text-lg transition-all"
+                        class="tab-button flex-1 px-6 py-4 rounded-xl font-bold text-lg transition-all text-deep-forest hover:bg-soft-green/30"
                         data-tab="dino"
                         role="tab">
                     🦖 Step 2: Make Dino Cards
@@ -116,50 +115,50 @@
                 <div class="max-w-4xl mx-auto space-y-6">
 
                     <!-- Step 1: Style Reference -->
-                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-2 border-soft-green">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-10 h-10 bg-gradient-to-br from-berry-purple to-sunset-orange rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            <div class="w-10 h-10 bg-gradient-to-br from-sunshine to-soft-green rounded-full flex items-center justify-center text-deep-forest font-bold text-xl shadow-md">
                                 1
                             </div>
-                            <h2 class="text-2xl font-bold text-gray-800">Upload Style Reference (Optional)</h2>
+                            <h2 class="text-2xl font-bold text-deep-forest">Upload Style Reference (Optional)</h2>
                         </div>
-                        <p class="text-gray-600 mb-4">Upload an image to match its art style!</p>
+                        <p class="text-forest mb-4">Upload an image to match its art style!</p>
 
                         <div id="style-reference-section"></div>
                     </div>
 
                     <!-- Step 2: Upload Photo -->
-                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-2 border-soft-green">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-10 h-10 bg-gradient-to-br from-sky-blue to-ocean-teal rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            <div class="w-10 h-10 bg-gradient-to-br from-sunshine to-soft-green rounded-full flex items-center justify-center text-deep-forest font-bold text-xl shadow-md">
                                 2
                             </div>
-                            <h2 class="text-2xl font-bold text-gray-800">Upload Vivan's Photo</h2>
+                            <h2 class="text-2xl font-bold text-deep-forest">Upload Vivan's Photo</h2>
                         </div>
-                        <p class="text-gray-600 mb-4">This will appear on the front of every card!</p>
+                        <p class="text-forest mb-4">This will appear on the front of every card!</p>
 
                         <div id="photo-upload-section"></div>
                     </div>
 
                     <!-- Step 3: Card Details -->
-                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-2 border-soft-green">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-10 h-10 bg-gradient-to-br from-dino-green to-herbivore-green rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            <div class="w-10 h-10 bg-gradient-to-br from-sunshine to-soft-green rounded-full flex items-center justify-center text-deep-forest font-bold text-xl shadow-md">
                                 3
                             </div>
-                            <h2 class="text-2xl font-bold text-gray-800">Card Details</h2>
+                            <h2 class="text-2xl font-bold text-deep-forest">Card Details</h2>
                         </div>
 
                         <div id="card-details-section"></div>
                     </div>
 
                     <!-- Step 4: Generate Variations -->
-                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-2 border-soft-green">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-10 h-10 bg-gradient-to-br from-sunset-orange to-carnivore-red rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            <div class="w-10 h-10 bg-gradient-to-br from-sunshine to-soft-green rounded-full flex items-center justify-center text-deep-forest font-bold text-xl shadow-md">
                                 4
                             </div>
-                            <h2 class="text-2xl font-bold text-gray-800">Generate 5 Card Designs</h2>
+                            <h2 class="text-2xl font-bold text-deep-forest">Generate 5 Card Designs</h2>
                         </div>
 
                         <div id="generate-variations-section"></div>
@@ -167,12 +166,12 @@
 
                     <!-- Step 5: Pick Design -->
                     <div id="variations-display-section" class="hidden">
-                        <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-2 border-soft-green">
                             <div class="flex items-center gap-3 mb-4">
-                                <div class="w-10 h-10 bg-gradient-to-br from-berry-purple to-carnivore-red rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                <div class="w-10 h-10 bg-gradient-to-br from-sunshine to-soft-green rounded-full flex items-center justify-center text-deep-forest font-bold text-xl shadow-md">
                                     5
                                 </div>
-                                <h2 class="text-2xl font-bold text-gray-800">Pick Your Favorite Design!</h2>
+                                <h2 class="text-2xl font-bold text-deep-forest">Pick Your Favorite Design!</h2>
                             </div>
 
                             <div id="variations-grid-section"></div>
@@ -187,11 +186,11 @@
                 <div class="space-y-6">
 
                     <!-- Warning if front not locked -->
-                    <div id="front-not-locked-warning" class="bg-sunset-orange/20 border-2 border-sunset-orange rounded-2xl p-6 text-center">
+                    <div id="front-not-locked-warning" class="bg-sunshine/30 border-4 border-sunshine rounded-2xl p-6 text-center">
                         <div class="text-6xl mb-3">⚠️</div>
-                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Oops! Complete Step 1 First!</h3>
-                        <p class="text-gray-600 mb-4">You need to design and lock your front card before making dinosaur cards.</p>
-                        <button id="go-to-front-tab" class="bg-dino-green text-white px-8 py-3 rounded-xl font-bold hover:bg-dino-green/90 transition-all">
+                        <h3 class="text-2xl font-bold text-deep-forest mb-2">Oops! Complete Step 1 First!</h3>
+                        <p class="text-forest mb-4">You need to design and lock your front card before making dinosaur cards.</p>
+                        <button id="go-to-front-tab" class="bg-forest text-sunshine px-8 py-3 rounded-xl font-bold hover:bg-deep-forest transition-all btn-glow">
                             🎨 Go to Front Designer
                         </button>
                     </div>
@@ -200,35 +199,35 @@
                     <div id="dino-generator-content" class="hidden space-y-6">
 
                         <!-- API Settings -->
-                        <div class="bg-white rounded-2xl shadow-lg p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-4">⚙️ API Settings</h2>
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border-2 border-soft-green">
+                            <h2 class="text-2xl font-bold text-deep-forest mb-4">⚙️ API Settings</h2>
                             <div id="api-settings-section"></div>
                         </div>
 
                         <!-- Search & Filter -->
-                        <div class="bg-white rounded-2xl shadow-lg p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-4">🔍 Find Your Dinosaurs</h2>
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border-2 border-soft-green">
+                            <h2 class="text-2xl font-bold text-deep-forest mb-4">🔍 Find Your Dinosaurs</h2>
                             <div id="search-filter-section"></div>
                         </div>
 
                         <!-- Dinosaur Grid -->
-                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border-2 border-soft-green">
                             <div class="flex justify-between items-center mb-4">
-                                <h2 class="text-2xl font-bold text-gray-800">📋 Pick Dinosaurs (40 total)</h2>
-                                <div id="selection-count" class="text-lg font-semibold text-dino-green"></div>
+                                <h2 class="text-2xl font-bold text-deep-forest">📋 Pick Dinosaurs (40 total)</h2>
+                                <div id="selection-count" class="text-lg font-semibold text-forest"></div>
                             </div>
                             <div id="dinosaur-grid-section"></div>
                         </div>
 
                         <!-- Generate Action -->
-                        <div class="bg-gradient-to-r from-dino-green to-herbivore-green rounded-2xl shadow-lg p-6 text-white sticky bottom-4">
+                        <div class="bg-gradient-to-r from-forest to-deep-forest rounded-2xl shadow-lg p-6 text-white sticky bottom-4">
                             <div id="generate-action-section"></div>
                         </div>
 
                         <!-- Generated Cards -->
                         <div id="generated-cards-section" class="hidden">
-                            <div class="bg-white rounded-2xl shadow-lg p-6">
-                                <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Your Generated Cards</h2>
+                            <div class="bg-white rounded-2xl shadow-lg p-6 border-2 border-soft-green">
+                                <h2 class="text-2xl font-bold text-deep-forest mb-4">📊 Your Generated Cards</h2>
                                 <div id="generated-cards-content"></div>
                             </div>
                         </div>
@@ -241,10 +240,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white mt-12 py-6 border-t-4 border-dino-green">
+    <footer class="bg-white mt-12 py-6 border-t-4 border-forest">
         <div class="container mx-auto px-4 text-center">
-            <p class="text-gray-600">Made with ❤️ for Vivan | Powered by Nano Banana (Gemini 2.5 Flash Image)</p>
-            <p class="text-gray-500 text-sm mt-1">v3.0 - Super Cool Kid-Friendly Design</p>
+            <p class="text-forest">Made with ❤️ for Vivan | Powered by Nano Banana (Gemini 2.5 Flash Image)</p>
+            <p class="text-forest/70 text-sm mt-1">v3.0 - Super Cool Kid-Friendly Design</p>
         </div>
     </footer>
 
@@ -255,10 +254,10 @@
     <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
 
     <!-- Loading Overlay -->
-    <div id="loading-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
-        <div class="bg-white rounded-2xl p-8 text-center">
-            <div class="animate-spin w-16 h-16 border-4 border-dino-green border-t-transparent rounded-full mx-auto mb-4"></div>
-            <p id="loading-message" class="text-xl font-semibold text-gray-800">Processing...</p>
+    <div id="loading-overlay" class="fixed inset-0 bg-deep-forest/50 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 text-center border-4 border-sunshine">
+            <div class="animate-spin w-16 h-16 border-4 border-forest border-t-transparent rounded-full mx-auto mb-4"></div>
+            <p id="loading-message" class="text-xl font-semibold text-deep-forest">Processing...</p>
         </div>
     </div>
 
@@ -283,11 +282,11 @@
 
                 // Update buttons
                 document.querySelectorAll('.tab-button').forEach(btn => {
-                    btn.classList.remove('bg-dino-green', 'text-white');
-                    btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+                    btn.classList.remove('bg-forest', 'text-sunshine', 'shadow-lg');
+                    btn.classList.add('text-deep-forest', 'hover:bg-soft-green/30');
                 });
-                button.classList.add('bg-dino-green', 'text-white');
-                button.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                button.classList.add('bg-forest', 'text-sunshine', 'shadow-lg');
+                button.classList.remove('text-deep-forest', 'hover:bg-soft-green/30');
 
                 // Update tab panes
                 document.querySelectorAll('.tab-pane').forEach(pane => {

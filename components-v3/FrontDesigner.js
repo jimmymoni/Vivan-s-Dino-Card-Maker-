@@ -45,29 +45,29 @@ class FrontDesignerV3 {
                 <div>
                     <input type="file" id="player-photo-input" accept="image/*" class="hidden">
                     <button id="photo-upload-btn"
-                            class="bg-gradient-to-r from-sky-blue to-ocean-teal text-white px-8 py-4 rounded-2xl font-bold text-lg hover:shadow-lg transition-all flex items-center gap-3 ${this.state.isLocked ? 'opacity-50 cursor-not-allowed' : ''}"
+                            class="bg-forest text-sunshine px-8 py-4 rounded-2xl font-bold text-lg hover:bg-deep-forest hover:shadow-lg transition-all flex items-center gap-3 btn-glow ${this.state.isLocked ? 'opacity-50 cursor-not-allowed' : ''}"
                             ${this.state.isLocked ? 'disabled' : ''}>
                         <span class="text-3xl">📸</span>
                         <span>${this.state.playerPhoto ? 'Change Photo' : 'Upload Photo'}</span>
                     </button>
-                    <p class="text-sm text-gray-500 mt-2">Recommended: Square photo, clear face</p>
+                    <p class="text-sm text-forest mt-2">Recommended: Square photo, clear face</p>
                 </div>
 
                 <!-- Photo Preview -->
                 ${this.state.photoData ? `
                     <div class="relative">
-                        <div class="w-32 h-32 rounded-2xl overflow-hidden shadow-lg border-4 border-dino-green">
+                        <div class="w-32 h-32 rounded-2xl overflow-hidden shadow-lg border-4 border-forest">
                             <img src="${this.state.photoData}" alt="Player photo" class="w-full h-full object-cover">
                         </div>
                         ${!this.state.isLocked ? `
                             <button id="remove-photo-btn"
-                                    class="absolute -top-2 -right-2 bg-red-500 text-white w-8 h-8 rounded-full hover:bg-red-600 transition-all font-bold">
+                                    class="absolute -top-2 -right-2 bg-deep-forest text-sunshine w-8 h-8 rounded-full hover:bg-forest transition-all font-bold">
                                 ×
                             </button>
                         ` : ''}
                     </div>
                 ` : `
-                    <div class="w-32 h-32 rounded-2xl bg-gray-100 flex items-center justify-center text-6xl">
+                    <div class="w-32 h-32 rounded-2xl bg-soft-green/30 border-2 border-soft-green flex items-center justify-center text-6xl">
                         👤
                     </div>
                 `}
@@ -126,27 +126,27 @@ class FrontDesignerV3 {
             <div class="grid md:grid-cols-2 gap-4">
                 <!-- Player Name -->
                 <div>
-                    <label for="player-name-input" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <label for="player-name-input" class="block text-sm font-semibold text-deep-forest mb-2">
                         Player Name
                     </label>
                     <input type="text"
                            id="player-name-input"
                            value="${this.state.playerName}"
                            ${this.state.isLocked ? 'disabled' : ''}
-                           class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-dino-green focus:outline-none text-lg font-semibold ${this.state.isLocked ? 'bg-gray-100 cursor-not-allowed' : ''}"
+                           class="w-full px-4 py-3 rounded-xl border-2 border-soft-green focus:border-forest focus:outline-none text-lg font-semibold text-deep-forest ${this.state.isLocked ? 'bg-soft-green/20 cursor-not-allowed' : ''}"
                            placeholder="Enter player name">
                 </div>
 
                 <!-- Deck Title -->
                 <div>
-                    <label for="deck-title-input" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <label for="deck-title-input" class="block text-sm font-semibold text-deep-forest mb-2">
                         Deck Title
                     </label>
                     <input type="text"
                            id="deck-title-input"
                            value="${this.state.deckTitle}"
                            ${this.state.isLocked ? 'disabled' : ''}
-                           class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-dino-green focus:outline-none text-lg font-semibold ${this.state.isLocked ? 'bg-gray-100 cursor-not-allowed' : ''}"
+                           class="w-full px-4 py-3 rounded-xl border-2 border-soft-green focus:border-forest focus:outline-none text-lg font-semibold text-deep-forest ${this.state.isLocked ? 'bg-soft-green/20 cursor-not-allowed' : ''}"
                            placeholder="Enter deck title">
                 </div>
             </div>
@@ -184,10 +184,10 @@ class FrontDesignerV3 {
                 <!-- Locked State -->
                 <div class="text-center py-8">
                     <div class="text-6xl mb-4">✅</div>
-                    <h3 class="text-2xl font-bold text-dino-green mb-2">Front Design Locked!</h3>
-                    <p class="text-gray-600 mb-4">Your front card template is ready to use.</p>
+                    <h3 class="text-2xl font-bold text-forest mb-2">Front Design Locked!</h3>
+                    <p class="text-forest mb-4">Your front card template is ready to use.</p>
                     <button id="unlock-design-btn"
-                            class="bg-sunset-orange text-white px-6 py-3 rounded-xl font-bold hover:bg-sunset-orange/90 transition-all">
+                            class="bg-sunshine text-deep-forest px-6 py-3 rounded-xl font-bold hover:bg-sunshine/90 transition-all shadow-md">
                         🔓 Unlock to Edit
                     </button>
                 </div>
@@ -196,23 +196,23 @@ class FrontDesignerV3 {
                 <div class="text-center">
                     ${this.state.isGenerating ? `
                         <div class="py-8">
-                            <div class="animate-spin w-16 h-16 border-4 border-dino-green border-t-transparent rounded-full mx-auto mb-4"></div>
-                            <p class="text-xl font-semibold text-gray-700">Generating awesome designs...</p>
-                            <p class="text-sm text-gray-500 mt-2">${this.state.variations.length}/5 completed</p>
+                            <div class="animate-spin w-16 h-16 border-4 border-forest border-t-transparent rounded-full mx-auto mb-4"></div>
+                            <p class="text-xl font-semibold text-deep-forest">Generating awesome designs...</p>
+                            <p class="text-sm text-forest mt-2">${this.state.variations.length}/5 completed</p>
                         </div>
                     ` : `
                         <button id="generate-variations-btn"
-                                class="bg-gradient-to-r from-sunset-orange to-carnivore-red text-white px-12 py-6 rounded-2xl font-bold text-2xl hover:shadow-2xl transition-all btn-glow ${!canGenerate ? 'opacity-50 cursor-not-allowed' : ''}"
+                                class="bg-gradient-to-r from-sunshine to-soft-green text-deep-forest px-12 py-6 rounded-2xl font-bold text-2xl hover:shadow-2xl transition-all accent-glow ${!canGenerate ? 'opacity-50 cursor-not-allowed' : ''}"
                                 ${!canGenerate ? 'disabled' : ''}>
                             ✨ Generate 5 Awesome Designs!
                         </button>
 
                         ${!styleData.hasReference ? `
-                            <p class="text-sm text-sunset-orange mt-3">⬆️ Upload a style reference image first (Step 1)</p>
+                            <p class="text-sm text-forest mt-3">⬆️ Upload a style reference image first (Step 1)</p>
                         ` : !this.state.playerPhoto ? `
-                            <p class="text-sm text-sunset-orange mt-3">⬆️ Upload Vivan's photo first (Step 2)</p>
+                            <p class="text-sm text-forest mt-3">⬆️ Upload Vivan's photo first (Step 2)</p>
                         ` : `
-                            <p class="text-sm text-gray-500 mt-3">This will take about 1-2 minutes</p>
+                            <p class="text-sm text-forest mt-3">This will take about 1-2 minutes</p>
                         `}
                     `}
                 </div>
@@ -257,18 +257,18 @@ class FrontDesignerV3 {
             <!-- Variations Grid -->
             <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
                 ${this.state.variations.map((variation, index) => `
-                    <div class="variation-card cursor-pointer ${this.state.selectedVariation === variation ? 'ring-4 ring-dino-green' : 'hover:ring-2 hover:ring-gray-300'} rounded-2xl overflow-hidden shadow-lg transition-all"
+                    <div class="variation-card cursor-pointer ${this.state.selectedVariation === variation ? 'ring-4 ring-forest' : 'hover:ring-2 hover:ring-soft-green'} rounded-2xl overflow-hidden shadow-lg transition-all"
                          data-variation-index="${index}">
                         <img src="${variation.imageData}" alt="Design ${index + 1}" class="w-full h-48 object-cover">
-                        <div class="p-3 text-center ${this.state.selectedVariation === variation ? 'bg-dino-green text-white' : 'bg-white'}">
+                        <div class="p-3 text-center ${this.state.selectedVariation === variation ? 'bg-forest text-white' : 'bg-white'}">
                             <p class="font-bold">${this.state.selectedVariation === variation ? '✓ Selected' : `Design ${index + 1}`}</p>
                         </div>
                     </div>
                 `).join('')}
 
                 ${this.state.isGenerating ? Array(5 - this.state.variations.length).fill(0).map(() => `
-                    <div class="rounded-2xl overflow-hidden shadow-lg bg-gray-100 flex items-center justify-center h-64">
-                        <div class="animate-spin w-12 h-12 border-4 border-dino-green border-t-transparent rounded-full"></div>
+                    <div class="rounded-2xl overflow-hidden shadow-lg bg-soft-green/30 border-2 border-soft-green flex items-center justify-center h-64">
+                        <div class="animate-spin w-12 h-12 border-4 border-forest border-t-transparent rounded-full"></div>
                     </div>
                 `).join('') : ''}
             </div>
@@ -277,10 +277,10 @@ class FrontDesignerV3 {
             ${this.state.selectedVariation && !this.state.isLocked && !this.state.isGenerating ? `
                 <div class="text-center">
                     <button id="lock-design-btn"
-                            class="bg-gradient-to-r from-dino-green to-herbivore-green text-white px-12 py-6 rounded-2xl font-bold text-2xl hover:shadow-2xl transition-all btn-glow">
+                            class="bg-gradient-to-r from-forest to-deep-forest text-sunshine px-12 py-6 rounded-2xl font-bold text-2xl hover:shadow-2xl transition-all btn-glow">
                         🔒 Lock This Design & Continue
                     </button>
-                    <p class="text-sm text-gray-500 mt-3">You can unlock and change it later if needed</p>
+                    <p class="text-sm text-forest mt-3">You can unlock and change it later if needed</p>
                 </div>
             ` : ''}
         `;

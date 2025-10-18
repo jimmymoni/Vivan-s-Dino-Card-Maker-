@@ -35,16 +35,16 @@ class StyleReferenceSectionV3 {
     renderUploadZone() {
         return `
             <div id="style-upload-zone"
-                 class="border-4 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-berry-purple hover:bg-purple-50 transition-all cursor-pointer">
+                 class="border-4 border-dashed border-soft-green rounded-2xl p-8 text-center hover:border-forest hover:bg-sunshine/20 transition-all cursor-pointer">
                 <div class="text-6xl mb-3">🎨</div>
-                <p class="text-lg font-semibold text-gray-700 mb-2">Drag & Drop an Image</p>
-                <p class="text-sm text-gray-500 mb-4">Or click to browse</p>
+                <p class="text-lg font-semibold text-deep-forest mb-2">Drag & Drop an Image</p>
+                <p class="text-sm text-forest mb-4">Or click to browse</p>
                 <input type="file" id="style-image-input" accept="image/*" class="hidden">
                 <button id="style-browse-btn"
-                        class="bg-berry-purple text-white px-6 py-3 rounded-xl font-semibold hover:bg-berry-purple/90 transition-all">
+                        class="bg-forest text-sunshine px-6 py-3 rounded-xl font-semibold hover:bg-deep-forest transition-all shadow-md">
                     📁 Choose Image
                 </button>
-                <p class="text-xs text-gray-400 mt-3">This helps the AI match your favorite art style!</p>
+                <p class="text-xs text-forest/70 mt-3">This helps the AI match your favorite art style!</p>
             </div>
         `;
     }
@@ -68,10 +68,10 @@ class StyleReferenceSectionV3 {
                 <!-- Color Palette -->
                 ${this.state.extractedColors.length > 0 ? `
                     <div>
-                        <p class="text-sm font-semibold text-gray-700 mb-2">🎨 Extracted Colors:</p>
+                        <p class="text-sm font-semibold text-deep-forest mb-2">🎨 Extracted Colors:</p>
                         <div class="flex gap-2">
                             ${this.state.extractedColors.map(color => `
-                                <div class="w-12 h-12 rounded-xl shadow-md" style="background: ${color}"></div>
+                                <div class="w-12 h-12 rounded-xl shadow-md border-2 border-soft-green" style="background: ${color}"></div>
                             `).join('')}
                         </div>
                     </div>
@@ -80,24 +80,24 @@ class StyleReferenceSectionV3 {
                 <!-- Style Weight Slider -->
                 ${!this.state.locked ? `
                     <div>
-                        <label class="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+                        <label class="flex justify-between text-sm font-semibold text-deep-forest mb-2">
                             <span>Style Strength</span>
-                            <span class="text-dino-green">${this.state.weight}%</span>
+                            <span class="text-forest font-bold">${this.state.weight}%</span>
                         </label>
                         <input type="range"
                                id="style-weight-slider"
                                min="0"
                                max="100"
                                value="${this.state.weight}"
-                               class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb">
-                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                               class="w-full h-3 bg-soft-green/30 rounded-lg appearance-none cursor-pointer slider-thumb">
+                        <div class="flex justify-between text-xs text-forest mt-1">
                             <span>Subtle</span>
                             <span>Strong</span>
                         </div>
                     </div>
                 ` : `
-                    <div class="bg-dino-green/10 border-2 border-dino-green rounded-xl p-3">
-                        <p class="text-sm font-semibold text-dino-green">✅ Style locked at ${this.state.weight}%</p>
+                    <div class="bg-soft-green/30 border-2 border-forest rounded-xl p-3">
+                        <p class="text-sm font-semibold text-forest">✅ Style locked at ${this.state.weight}%</p>
                     </div>
                 `}
             </div>
@@ -115,16 +115,16 @@ class StyleReferenceSectionV3 {
             // Drag & drop
             uploadZone.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                uploadZone.classList.add('border-berry-purple', 'bg-purple-50');
+                uploadZone.classList.add('border-forest', 'bg-sunshine/20');
             });
 
             uploadZone.addEventListener('dragleave', () => {
-                uploadZone.classList.remove('border-berry-purple', 'bg-purple-50');
+                uploadZone.classList.remove('border-forest', 'bg-sunshine/20');
             });
 
             uploadZone.addEventListener('drop', (e) => {
                 e.preventDefault();
-                uploadZone.classList.remove('border-berry-purple', 'bg-purple-50');
+                uploadZone.classList.remove('border-forest', 'bg-sunshine/20');
 
                 const file = e.dataTransfer.files[0];
                 if (file && file.type.startsWith('image/')) {

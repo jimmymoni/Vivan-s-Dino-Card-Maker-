@@ -1,0 +1,71 @@
+# Vivan's Dino Card Generator - Git Ignore
+
+# API Keys and Secrets
+.env
+.env.*
+*.key
+secrets.json
+
+# Local Settings
+.claude/settings.local.json
+
+# Generated Cards (optional - uncomment if you don't want to commit generated images)
+# generated-cards/
+# *.png
+# *.jpg
+# *.jpeg
+
+# Browser Cache
+.DS_Store
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency Directories (if you add them later)
+node_modules/
+bower_components/
+
+# Build Output (if you add build process later)
+dist/
+build/
+*.min.js
+*.min.css
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test Files (if you add testing)
+coverage/
+.nyc_output/
+*.test.js.snap
+
+# Package Manager Files (if you add them)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Claude Code
+.claude/sessions/
+.claude/cache/

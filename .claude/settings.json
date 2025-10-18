@@ -1,0 +1,83 @@
+{
+  "$schema": "https://docs.claude.com/schemas/settings.json",
+  "description": "Claude Code settings for Vivan's Dino Card Generator",
+  "version": "1.0.0",
+
+  "permissions": {
+    "allowedTools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Bash",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "deny": [
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/.env",
+      "**/.env.*",
+      "**/package-lock.json",
+      "**/*.log"
+    ]
+  },
+
+  "hooks": {
+    "preToolUse": [],
+    "postToolUse": []
+  },
+
+  "preferences": {
+    "autoSave": true,
+    "formatOnSave": false,
+    "verboseLogging": false
+  },
+
+  "project": {
+    "name": "Vivan's Dino Card Generator",
+    "description": "AI-powered dinosaur trading card generator using Nano Banana",
+    "mainFiles": [
+      "index.html",
+      "script.js",
+      "styles.css"
+    ],
+    "dataFiles": [
+      "data/dinosaurs.json",
+      "data/prompts.js"
+    ],
+    "apiFiles": [
+      "api/gemini.js"
+    ]
+  },
+
+  "nanoBanana": {
+    "styleAnchorToken": "VIVANS-DINO-DECK-V1",
+    "useReference": true,
+    "temperature": 0.4,
+    "notes": [
+      "Lower temperature (0.4) for more consistent image generation",
+      "Always use reference image after generating first card",
+      "Maintain immutable style descriptors across all prompts",
+      "See CLAUDE.md for complete prompting strategy"
+    ]
+  },
+
+  "customCommands": {
+    "/generate-card": "Generate a test dinosaur card",
+    "/test-prompts": "Validate prompt generation system",
+    "/validate-setup": "Check project configuration",
+    "/add-dinosaur": "Add new custom dinosaur to database",
+    "/optimize-prompts": "Improve prompt templates for consistency"
+  },
+
+  "notes": [
+    "This is a pure frontend project with no build process",
+    "All files run directly in the browser",
+    "API key stored in browser localStorage (not in code)",
+    "40 dinosaurs total across 4 categories",
+    "Target card size: 2.5in x 3.5in (poker card dimensions)",
+    "Estimated API cost: ~$0.80 for full 40-card deck"
+  ]
+}

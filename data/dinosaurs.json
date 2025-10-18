@@ -1,0 +1,682 @@
+[
+  {
+    "id": 1,
+    "name": "Tyrannosaurus Rex",
+    "category": "carnivore",
+    "size": 12,
+    "weight": 9,
+    "speed": 40,
+    "intelligence": 4,
+    "ferocity": 5,
+    "funFact": "The T-Rex had the most powerful bite of any land animal - strong enough to crush a car! 🦖💪",
+    "battleValue": 95,
+    "colors": {
+      "primary": "dark green",
+      "secondary": "brown with orange accents"
+    },
+    "promptDetails": "massive carnivorous theropod, powerful muscular build, tiny arms, enormous jaws with serrated teeth, scaly reptilian skin"
+  },
+  {
+    "id": 2,
+    "name": "Velociraptor",
+    "category": "carnivore",
+    "size": 2,
+    "weight": 0.015,
+    "speed": 60,
+    "intelligence": 5,
+    "ferocity": 4,
+    "funFact": "Velociraptors hunted in packs and were actually the size of turkeys, but way scarier! 🦃➡️😱",
+    "battleValue": 75,
+    "colors": {
+      "primary": "tawny brown",
+      "secondary": "cream with dark stripes"
+    },
+    "promptDetails": "agile raptor with sickle-shaped toe claw, feathered body, intelligent eyes, crouched hunting stance"
+  },
+  {
+    "id": 3,
+    "name": "Triceratops",
+    "category": "herbivore",
+    "size": 9,
+    "weight": 12,
+    "speed": 32,
+    "intelligence": 2,
+    "ferocity": 3,
+    "funFact": "Its three horns and giant frill made it look like a living tank! 🛡️🦏",
+    "battleValue": 70,
+    "colors": {
+      "primary": "olive green",
+      "secondary": "tan with red frill edges"
+    },
+    "promptDetails": "massive herbivore with three facial horns, large bony neck frill, beaked mouth, sturdy quadrupedal build"
+  },
+  {
+    "id": 4,
+    "name": "Spinosaurus",
+    "category": "carnivore",
+    "size": 15,
+    "weight": 10,
+    "speed": 24,
+    "intelligence": 3,
+    "ferocity": 5,
+    "funFact": "The largest carnivore ever, even bigger than T-Rex, and it could swim! 🏊‍♂️🦖",
+    "battleValue": 92,
+    "colors": {
+      "primary": "gray-green",
+      "secondary": "orange sail membrane"
+    },
+    "promptDetails": "semi-aquatic carnivore with distinctive sail-like spine, crocodilian snout, powerful clawed arms"
+  },
+  {
+    "id": 5,
+    "name": "Stegosaurus",
+    "category": "herbivore",
+    "size": 9,
+    "weight": 5,
+    "speed": 20,
+    "intelligence": 1,
+    "ferocity": 2,
+    "funFact": "Those back plates helped regulate temperature like solar panels! ☀️🔥",
+    "battleValue": 55,
+    "colors": {
+      "primary": "olive green",
+      "secondary": "yellow-orange plates"
+    },
+    "promptDetails": "armored herbivore with distinctive back plates, spiked tail (thagomizer), small head on thick body"
+  },
+  {
+    "id": 6,
+    "name": "Pteranodon",
+    "category": "pterosaur",
+    "size": 7,
+    "weight": 0.025,
+    "speed": 85,
+    "intelligence": 3,
+    "ferocity": 2,
+    "funFact": "Not a dinosaur but a flying reptile with a wingspan wider than a small plane! ✈️🦅",
+    "battleValue": 60,
+    "colors": {
+      "primary": "brown",
+      "secondary": "cream wings with dark tips"
+    },
+    "promptDetails": "large pterosaur with impressive crest, toothless beak, massive leathery wings, soaring flight pose"
+  },
+  {
+    "id": 7,
+    "name": "Brachiosaurus",
+    "category": "herbivore",
+    "size": 25,
+    "weight": 56,
+    "speed": 15,
+    "intelligence": 2,
+    "ferocity": 1,
+    "funFact": "Taller than a 4-story building and could eat from the highest treetops! 🌳🦒",
+    "battleValue": 65,
+    "colors": {
+      "primary": "light tan",
+      "secondary": "darker brown spots"
+    },
+    "promptDetails": "enormous sauropod with extremely long neck, small head, front legs longer than back, gentle giant"
+  },
+  {
+    "id": 8,
+    "name": "Allosaurus",
+    "category": "carnivore",
+    "size": 9,
+    "weight": 2,
+    "speed": 35,
+    "intelligence": 3,
+    "ferocity": 4,
+    "funFact": "The apex predator of the Jurassic period, like the T-Rex's older cousin! 👑🦖",
+    "battleValue": 80,
+    "colors": {
+      "primary": "dark red-brown",
+      "secondary": "black stripes"
+    },
+    "promptDetails": "large theropod with distinctive horns above eyes, powerful jaws, three-fingered hands with sharp claws"
+  },
+  {
+    "id": 9,
+    "name": "Ankylosaurus",
+    "category": "herbivore",
+    "size": 6,
+    "weight": 6,
+    "speed": 10,
+    "intelligence": 2,
+    "ferocity": 3,
+    "funFact": "A walking tank with a club tail that could break T-Rex bones! 🔨🛡️",
+    "battleValue": 68,
+    "colors": {
+      "primary": "dark gray",
+      "secondary": "brown armor plates"
+    },
+    "promptDetails": "heavily armored herbivore, body covered in thick plates and spikes, massive club tail, low-slung build"
+  },
+  {
+    "id": 10,
+    "name": "Mosasaurus",
+    "category": "marine",
+    "size": 18,
+    "weight": 15,
+    "speed": 48,
+    "intelligence": 3,
+    "ferocity": 5,
+    "funFact": "The ocean's most terrifying predator - imagine a T-Rex that swims! 🌊🦈",
+    "battleValue": 88,
+    "colors": {
+      "primary": "dark blue-gray",
+      "secondary": "white underbelly"
+    },
+    "promptDetails": "massive marine reptile, crocodile-like head with powerful jaws, paddle-like flippers, long muscular tail"
+  },
+  {
+    "id": 11,
+    "name": "Parasaurolophus",
+    "category": "herbivore",
+    "size": 10,
+    "weight": 2.5,
+    "speed": 40,
+    "intelligence": 3,
+    "ferocity": 1,
+    "funFact": "Its hollow crest worked like a trumpet to make booming calls! 🎺📯",
+    "battleValue": 45,
+    "colors": {
+      "primary": "green",
+      "secondary": "yellow crest with red stripes"
+    },
+    "promptDetails": "duck-billed dinosaur with long backward-curved head crest, beaked mouth, bipedal stance"
+  },
+  {
+    "id": 12,
+    "name": "Carnotaurus",
+    "category": "carnivore",
+    "size": 8,
+    "weight": 1.5,
+    "speed": 56,
+    "intelligence": 3,
+    "ferocity": 4,
+    "funFact": "The 'meat-eating bull' with tiny arms even smaller than T-Rex! 🐂💪",
+    "battleValue": 72,
+    "colors": {
+      "primary": "red-brown",
+      "secondary": "black spots"
+    },
+    "promptDetails": "theropod with distinctive bull-like horns above eyes, extremely short arms, deep skull, muscular legs"
+  },
+  {
+    "id": 13,
+    "name": "Diplodocus",
+    "category": "herbivore",
+    "size": 27,
+    "weight": 15,
+    "speed": 18,
+    "intelligence": 1,
+    "ferocity": 1,
+    "funFact": "One of the longest dinosaurs ever - as long as 3 school buses! 🚌🚌🚌",
+    "battleValue": 50,
+    "colors": {
+      "primary": "gray-green",
+      "secondary": "lighter underbelly"
+    },
+    "promptDetails": "extremely long-necked sauropod with whip-like tail, small head, pillar-like legs"
+  },
+  {
+    "id": 14,
+    "name": "Dilophosaurus",
+    "category": "carnivore",
+    "size": 7,
+    "weight": 0.4,
+    "speed": 48,
+    "intelligence": 3,
+    "ferocity": 3,
+    "funFact": "Famous for its double head crest - like a natural mohawk! 🎸🦖",
+    "battleValue": 62,
+    "colors": {
+      "primary": "green",
+      "secondary": "yellow crests with black spots"
+    },
+    "promptDetails": "slender theropod with twin semicircular crests on head, long flexible neck, sharp teeth"
+  },
+  {
+    "id": 15,
+    "name": "Iguanodon",
+    "category": "herbivore",
+    "size": 10,
+    "weight": 3,
+    "speed": 24,
+    "intelligence": 2,
+    "ferocity": 2,
+    "funFact": "Had spike thumbs for self-defense - nature's Swiss Army knife! 🔪👍",
+    "battleValue": 52,
+    "colors": {
+      "primary": "brown-green",
+      "secondary": "tan stripes"
+    },
+    "promptDetails": "large ornithopod with distinctive thumb spike, beaked mouth, can walk on two or four legs"
+  },
+  {
+    "id": 16,
+    "name": "Plesiosaurus",
+    "category": "marine",
+    "size": 5,
+    "weight": 0.45,
+    "speed": 40,
+    "intelligence": 3,
+    "ferocity": 3,
+    "funFact": "The 'Loch Ness Monster' was probably inspired by this long-necked swimmer! 🦕🌊",
+    "battleValue": 58,
+    "colors": {
+      "primary": "blue-gray",
+      "secondary": "white spots"
+    },
+    "promptDetails": "marine reptile with extremely long neck, small head, four paddle flippers, streamlined body"
+  },
+  {
+    "id": 17,
+    "name": "Quetzalcoatlus",
+    "category": "pterosaur",
+    "size": 10,
+    "weight": 0.25,
+    "speed": 95,
+    "intelligence": 4,
+    "ferocity": 3,
+    "funFact": "The largest flying creature ever - as tall as a giraffe! 🦒✈️",
+    "battleValue": 70,
+    "colors": {
+      "primary": "brown",
+      "secondary": "orange wing membranes"
+    },
+    "promptDetails": "massive pterosaur with incredibly long neck, pointed beak, enormous wingspan, standing pose showing height"
+  },
+  {
+    "id": 18,
+    "name": "Pachycephalosaurus",
+    "category": "herbivore",
+    "size": 5,
+    "weight": 0.45,
+    "speed": 32,
+    "intelligence": 2,
+    "ferocity": 2,
+    "funFact": "Its skull was 10 inches thick - perfect for headbutting contests! 💥🏈",
+    "battleValue": 48,
+    "colors": {
+      "primary": "gray",
+      "secondary": "brown with bone-colored dome"
+    },
+    "promptDetails": "bipedal herbivore with extremely thick domed skull, small body, short arms"
+  },
+  {
+    "id": 19,
+    "name": "Therizinosaurus",
+    "category": "herbivore",
+    "size": 5,
+    "weight": 5,
+    "speed": 20,
+    "intelligence": 2,
+    "ferocity": 3,
+    "funFact": "Huge claws up to 3 feet long - like real-life Wolverine! ⚔️🦖",
+    "battleValue": 66,
+    "colors": {
+      "primary": "gray-brown",
+      "secondary": "white feathered body"
+    },
+    "promptDetails": "bizarre herbivore with extremely long claws, feathered body, pot belly, long neck"
+  },
+  {
+    "id": 20,
+    "name": "Compsognathus",
+    "category": "carnivore",
+    "size": 1,
+    "weight": 0.003,
+    "speed": 64,
+    "intelligence": 4,
+    "ferocity": 2,
+    "funFact": "Chicken-sized speedster that could outrun most humans! 🐔💨",
+    "battleValue": 35,
+    "colors": {
+      "primary": "tan",
+      "secondary": "brown stripes"
+    },
+    "promptDetails": "tiny theropod, delicate build, long tail for balance, swift running pose"
+  },
+  {
+    "id": 21,
+    "name": "Giganotosaurus",
+    "category": "carnivore",
+    "size": 13,
+    "weight": 8,
+    "speed": 50,
+    "intelligence": 3,
+    "ferocity": 5,
+    "funFact": "Even bigger than T-Rex and probably hunted in packs! 🦖👥",
+    "battleValue": 94,
+    "colors": {
+      "primary": "dark gray",
+      "secondary": "red-brown markings"
+    },
+    "promptDetails": "enormous theropod, massive skull with sharp teeth, powerful build, aggressive stance"
+  },
+  {
+    "id": 22,
+    "name": "Kentrosaurus",
+    "category": "herbivore",
+    "size": 5,
+    "weight": 1,
+    "speed": 22,
+    "intelligence": 1,
+    "ferocity": 2,
+    "funFact": "Like Stegosaurus's spikier little cousin from Africa! 🦔🌍",
+    "battleValue": 46,
+    "colors": {
+      "primary": "green",
+      "secondary": "tan with white spikes"
+    },
+    "promptDetails": "small stegosaur with paired spikes along back and tail, plates on shoulders, defensive posture"
+  },
+  {
+    "id": 23,
+    "name": "Microraptor",
+    "category": "carnivore",
+    "size": 0.8,
+    "weight": 0.001,
+    "speed": 58,
+    "intelligence": 4,
+    "ferocity": 2,
+    "funFact": "Had four wings and could glide between trees like a dragon! 🐉🌲",
+    "battleValue": 38,
+    "colors": {
+      "primary": "black",
+      "secondary": "iridescent blue-green feathers"
+    },
+    "promptDetails": "small feathered raptor with wings on arms and legs, long tail, tree-dwelling lifestyle"
+  },
+  {
+    "id": 24,
+    "name": "Oviraptor",
+    "category": "carnivore",
+    "size": 2,
+    "weight": 0.033,
+    "speed": 70,
+    "intelligence": 5,
+    "ferocity": 2,
+    "funFact": "Once thought to steal eggs, but was actually a caring parent! 🥚❤️",
+    "battleValue": 42,
+    "colors": {
+      "primary": "brown",
+      "secondary": "colorful head crest - red and blue"
+    },
+    "promptDetails": "bird-like dinosaur with parrot-like beak, head crest, feathered body, protective stance over nest"
+  },
+  {
+    "id": 25,
+    "name": "Kronosaurus",
+    "category": "marine",
+    "size": 10,
+    "weight": 11,
+    "speed": 44,
+    "intelligence": 3,
+    "ferocity": 4,
+    "funFact": "Named after the titan Kronos - teeth as long as bananas! 🍌😱",
+    "battleValue": 82,
+    "colors": {
+      "primary": "dark green-blue",
+      "secondary": "gray underbelly"
+    },
+    "promptDetails": "massive marine reptile, short neck, enormous head with conical teeth, powerful flippers"
+  },
+  {
+    "id": 26,
+    "name": "Dimorphodon",
+    "category": "pterosaur",
+    "size": 1.4,
+    "weight": 0.002,
+    "speed": 72,
+    "intelligence": 3,
+    "ferocity": 2,
+    "funFact": "Had two different types of teeth - nature's multi-tool! 🦷🔧",
+    "battleValue": 40,
+    "colors": {
+      "primary": "brown",
+      "secondary": "cream with dark wing tips"
+    },
+    "promptDetails": "small pterosaur with large head, puffin-like beak with two tooth types, short wings"
+  },
+  {
+    "id": 27,
+    "name": "Styracosaurus",
+    "category": "herbivore",
+    "size": 5.5,
+    "weight": 3,
+    "speed": 32,
+    "intelligence": 2,
+    "ferocity": 3,
+    "funFact": "Its frill had 6 giant spikes making it look like a dinosaur punk rocker! 🎸🦔",
+    "battleValue": 64,
+    "colors": {
+      "primary": "tan-brown",
+      "secondary": "red frill with white spikes"
+    },
+    "promptDetails": "ceratopsian with single nose horn, frill adorned with long spikes, sturdy build"
+  },
+  {
+    "id": 28,
+    "name": "Deinonychus",
+    "category": "carnivore",
+    "size": 3.4,
+    "weight": 0.073,
+    "speed": 64,
+    "intelligence": 5,
+    "ferocity": 4,
+    "funFact": "The 'terrible claw' that inspired Jurassic Park's Velociraptors! 🎬🦅",
+    "battleValue": 78,
+    "colors": {
+      "primary": "russet brown",
+      "secondary": "white with black stripes"
+    },
+    "promptDetails": "large raptor with prominent sickle claw, feathered body, intelligent eyes, hunting posture"
+  },
+  {
+    "id": 29,
+    "name": "Archaeopteryx",
+    "category": "carnivore",
+    "size": 0.5,
+    "weight": 0.001,
+    "speed": 48,
+    "intelligence": 4,
+    "ferocity": 1,
+    "funFact": "The missing link between dinosaurs and birds - half dino, half bird! 🦖➡️🐦",
+    "battleValue": 28,
+    "colors": {
+      "primary": "black",
+      "secondary": "brown with visible feathers"
+    },
+    "promptDetails": "primitive bird-dinosaur hybrid, feathered wings with clawed fingers, long bony tail, perched pose"
+  },
+  {
+    "id": 30,
+    "name": "Elasmosaurus",
+    "category": "marine",
+    "size": 14,
+    "weight": 2,
+    "speed": 36,
+    "intelligence": 2,
+    "ferocity": 3,
+    "funFact": "Its neck had 72 vertebrae - more than any other animal ever! 🦢📏",
+    "battleValue": 56,
+    "colors": {
+      "primary": "blue-gray",
+      "secondary": "pale underbelly"
+    },
+    "promptDetails": "marine reptile with extremely long snake-like neck, small head with sharp teeth, barrel-shaped body"
+  },
+  {
+    "id": 31,
+    "name": "Corythosaurus",
+    "category": "herbivore",
+    "size": 9,
+    "weight": 4,
+    "speed": 45,
+    "intelligence": 3,
+    "ferocity": 1,
+    "funFact": "Its helmet-like crest could make sounds louder than a trombone! 🎺🔊",
+    "battleValue": 44,
+    "colors": {
+      "primary": "green",
+      "secondary": "yellow crest with blue accents"
+    },
+    "promptDetails": "hadrosaur with tall semicircular head crest, duck-bill, bipedal stance, social herd animal"
+  },
+  {
+    "id": 32,
+    "name": "Dimetrodon",
+    "category": "carnivore",
+    "size": 4,
+    "weight": 0.25,
+    "speed": 20,
+    "intelligence": 2,
+    "ferocity": 3,
+    "funFact": "Not actually a dinosaur but lived 40 million years before them! ⏰🦎",
+    "battleValue": 54,
+    "colors": {
+      "primary": "gray-green",
+      "secondary": "red sail with yellow stripes"
+    },
+    "promptDetails": "sail-backed synapsid with tall dorsal sail, lizard-like stance, powerful jaws with differentiated teeth"
+  },
+  {
+    "id": 33,
+    "name": "Gallimimus",
+    "category": "herbivore",
+    "size": 6,
+    "weight": 0.44,
+    "speed": 80,
+    "intelligence": 3,
+    "ferocity": 1,
+    "funFact": "The 'chicken mimic' was one of the fastest dinosaurs ever! 🐔💨🏃",
+    "battleValue": 40,
+    "colors": {
+      "primary": "tan",
+      "secondary": "brown stripes on back"
+    },
+    "promptDetails": "ostrich-like dinosaur, long legs, small head with toothless beak, long stiff tail, running pose"
+  },
+  {
+    "id": 34,
+    "name": "Ichthyosaurus",
+    "category": "marine",
+    "size": 2,
+    "weight": 0.09,
+    "speed": 64,
+    "intelligence": 4,
+    "ferocity": 2,
+    "funFact": "Dolphin-shaped reptile that gave birth to live babies underwater! 🐬👶",
+    "battleValue": 50,
+    "colors": {
+      "primary": "dark blue",
+      "secondary": "silver underbelly"
+    },
+    "promptDetails": "fish-shaped marine reptile, streamlined dolphin-like body, large eyes, dorsal fin, tail fin"
+  },
+  {
+    "id": 35,
+    "name": "Rhamphorhynchus",
+    "category": "pterosaur",
+    "size": 1.8,
+    "weight": 0.001,
+    "speed": 68,
+    "intelligence": 3,
+    "ferocity": 2,
+    "funFact": "Had a diamond-shaped tail rudder for steering while flying! 💎🎯",
+    "battleValue": 42,
+    "colors": {
+      "primary": "brown",
+      "secondary": "tan wings with dark stripes"
+    },
+    "promptDetails": "pterosaur with long jaws full of needle teeth, diamond-shaped tail vane, narrow wings, fishing pose"
+  },
+  {
+    "id": 36,
+    "name": "Ceratosaurus",
+    "category": "carnivore",
+    "size": 6,
+    "weight": 1,
+    "speed": 48,
+    "intelligence": 3,
+    "ferocity": 4,
+    "funFact": "The 'horned lizard' with a blade on its snout like a rhino! 🦏⚔️",
+    "battleValue": 68,
+    "colors": {
+      "primary": "red-brown",
+      "secondary": "yellow underbelly"
+    },
+    "promptDetails": "theropod with prominent nose horn, bony ridges above eyes, four-fingered hands, powerful build"
+  },
+  {
+    "id": 37,
+    "name": "Maiasaura",
+    "category": "herbivore",
+    "size": 9,
+    "weight": 4,
+    "speed": 40,
+    "intelligence": 3,
+    "ferocity": 1,
+    "funFact": "The 'Good Mother Lizard' built nests and cared for babies like modern birds! 🪺💕",
+    "battleValue": 38,
+    "colors": {
+      "primary": "brown",
+      "secondary": "lighter tan with spots"
+    },
+    "promptDetails": "hadrosaur with flat head, small crest, duck-bill, shown with nesting behavior"
+  },
+  {
+    "id": 38,
+    "name": "Edmontosaurus",
+    "category": "herbivore",
+    "size": 13,
+    "weight": 4,
+    "speed": 45,
+    "intelligence": 2,
+    "ferocity": 1,
+    "funFact": "Found with preserved skin showing it had a rooster-like crest! 🐓👑",
+    "battleValue": 42,
+    "colors": {
+      "primary": "green-brown",
+      "secondary": "striped pattern"
+    },
+    "promptDetails": "large duck-billed dinosaur, flat head, wide beak, powerful hind legs, herd animal"
+  },
+  {
+    "id": 39,
+    "name": "Baryonyx",
+    "category": "carnivore",
+    "size": 10,
+    "weight": 2,
+    "speed": 40,
+    "intelligence": 4,
+    "ferocity": 4,
+    "funFact": "The 'Heavy Claw' was a fish-eating dinosaur with a crocodile-like snout! 🐊🎣",
+    "battleValue": 76,
+    "colors": {
+      "primary": "dark green",
+      "secondary": "gray with red accents"
+    },
+    "promptDetails": "spinosaurid with crocodilian skull, huge thumb claw, long narrow jaws, semi-aquatic lifestyle"
+  },
+  {
+    "id": 40,
+    "name": "Protoceratops",
+    "category": "herbivore",
+    "size": 2,
+    "weight": 0.18,
+    "speed": 40,
+    "intelligence": 2,
+    "ferocity": 2,
+    "funFact": "Tiny ancestor of Triceratops - found in huge nesting colonies! 🏘️🥚",
+    "battleValue": 36,
+    "colors": {
+      "primary": "tan-brown",
+      "secondary": "small frill with darker edges"
+    },
+    "promptDetails": "small ceratopsian with parrot-like beak, small neck frill, no horns, quadrupedal stance"
+  }
+]

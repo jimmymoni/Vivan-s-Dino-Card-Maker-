@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivan's Dino Card Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦖 Vivan's Dino Card Generator 🦕</h1>
+            <p>Create your own custom dinosaur trading card deck!</p>
+        </header>
+
+        <!-- Setup Section -->
+        <section class="setup-section">
+            <h2>Setup Your Deck</h2>
+
+            <div class="setup-grid">
+                <!-- Photo Upload -->
+                <div class="setup-item">
+                    <label for="photo-upload">Upload Vivan's Photo:</label>
+                    <input type="file" id="photo-upload" accept="image/*">
+                    <div id="photo-preview" class="photo-preview">
+                        <div class="placeholder">📸 No photo selected</div>
+                    </div>
+                </div>
+
+                <!-- Deck Customization -->
+                <div class="setup-item">
+                    <label for="player-name">Player Name:</label>
+                    <input type="text" id="player-name" placeholder="Vivan" value="Vivan">
+
+                    <label for="deck-title">Deck Title:</label>
+                    <input type="text" id="deck-title" placeholder="Dino Battle Cards" value="Dino Battle Cards">
+                </div>
+
+                <!-- API Configuration -->
+                <div class="setup-item">
+                    <label for="api-key">Google Gemini API Key:</label>
+                    <input type="password" id="api-key" placeholder="Enter your API key">
+                    <small>Get your free key at <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></small>
+
+                    <label>
+                        <input type="checkbox" id="use-reference">
+                        Use reference image for consistency (recommended)
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generation Controls -->
+        <section class="controls-section">
+            <h2>Generate Cards</h2>
+
+            <div class="controls-grid">
+                <div class="control-group">
+                    <h3>Quick Actions</h3>
+                    <button id="generate-test" class="btn btn-primary">
+                        Generate Test Card (T-Rex)
+                    </button>
+                    <button id="generate-batch" class="btn btn-secondary">
+                        Generate All 40 Cards
+                    </button>
+                    <button id="clear-all" class="btn btn-danger">
+                        Clear All Generated Cards
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <h3>Select Dinosaurs</h3>
+                    <select id="dino-select" size="8" multiple>
+                        <!-- Populated by JavaScript -->
+                    </select>
+                    <button id="generate-selected" class="btn btn-primary">
+                        Generate Selected Cards
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <h3>Export Options</h3>
+                    <button id="export-pdf" class="btn btn-success">
+                        📄 Export to PDF
+                    </button>
+                    <button id="download-zip" class="btn btn-success">
+                        📦 Download All PNGs (ZIP)
+                    </button>
+                    <button id="print-cards" class="btn btn-info">
+                        🖨️ Print Cards
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progress-section" class="progress-section" style="display: none;">
+                <h3>Generation Progress</h3>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text">0 / 40 cards generated</p>
+            </div>
+        </section>
+
+        <!-- Card Preview Gallery -->
+        <section class="gallery-section">
+            <h2>Generated Cards</h2>
+
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All (0)</button>
+                <button class="filter-btn" data-filter="carnivore">Carnivores (0)</button>
+                <button class="filter-btn" data-filter="herbivore">Herbivores (0)</button>
+                <button class="filter-btn" data-filter="pterosaur">Pterosaurs (0)</button>
+                <button class="filter-btn" data-filter="marine">Marine (0)</button>
+            </div>
+
+            <div id="card-gallery" class="card-gallery">
+                <!-- Cards will be dynamically inserted here -->
+                <div class="empty-state">
+                    <p>🦴 No cards generated yet</p>
+                    <p>Upload a photo and generate your first card to get started!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card Template (hidden, used for generating cards) -->
+        <div id="card-template" style="display: none;">
+            <div class="card-container">
+                <div class="card">
+                    <!-- Front of card -->
+                    <div class="card-face card-front">
+                        <div class="front-header">
+                            <h2 class="deck-title-display">Dino Battle Cards</h2>
+                        </div>
+                        <div class="front-photo">
+                            <img src="" alt="Player photo" class="player-photo">
+                        </div>
+                        <div class="front-footer">
+                            <p class="player-name-display">Vivan</p>
+                        </div>
+                    </div>
+
+                    <!-- Back of card -->
+                    <div class="card-face card-back">
+                        <div class="back-header">
+                            <h3 class="dino-name">Dinosaur Name</h3>
+                            <span class="dino-category">Category</span>
+                        </div>
+
+                        <div class="dino-image">
+                            <img src="" alt="Dinosaur" class="dino-artwork">
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-row">
+                                <span class="stat-label">Size:</span>
+                                <span class="stat-value size-value">0m</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Weight:</span>
+                                <span class="stat-value weight-value">0t</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Speed:</span>
+                                <span class="stat-value speed-value">0 km/h</span>
+                            </div>
+                        </div>
+
+                        <div class="power-ratings">
+                            <div class="power-row">
+                                <span class="power-label">Intelligence:</span>
+                                <span class="stars intelligence-stars"></span>
+                            </div>
+                            <div class="power-row">
+                                <span class="power-label">Ferocity:</span>
+                                <span class="stars ferocity-stars"></span>
+                            </div>
+                        </div>
+
+                        <div class="fun-fact">
+                            <p class="fun-fact-text"></p>
+                        </div>
+
+                        <div class="battle-value">
+                            <span class="battle-label">Battle Power:</span>
+                            <span class="battle-number">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="action-btn flip-btn">🔄 Flip</button>
+                    <button class="action-btn download-btn">💾 Download</button>
+                    <button class="action-btn regenerate-btn">🔃 Regenerate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="data/prompts.js"></script>
+    <script src="api/gemini.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

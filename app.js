@@ -408,6 +408,21 @@ class DinoCardApp {
         const container = document.getElementById('toast-container');
         if (!container) return;
 
+        // Prevent duplicate toasts - check if same message was shown recently
+        if (!this._recentToasts) this._recentToasts = new Map();
+        const toastKey = `${message}-${type}`;
+        const now = Date.now();
+
+        if (this._recentToasts.has(toastKey)) {
+            const lastShown = this._recentToasts.get(toastKey);
+            if (now - lastShown < 500) {
+                // Same message shown within 500ms, ignore duplicate
+                return;
+            }
+        }
+
+        this._recentToasts.set(toastKey, now);
+
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
         toast.textContent = message;
@@ -417,7 +432,13 @@ class DinoCardApp {
         // Auto-remove after 3 seconds
         setTimeout(() => {
             toast.classList.add('toast-fade-out');
-            setTimeout(() => toast.remove(), 300);
+            setTimeout(() => {
+                toast.remove();
+                // Clean up old entries from debounce map after toast is gone
+                if (now - this._recentToasts.get(toastKey) > 3500) {
+                    this._recentToasts.delete(toastKey);
+                }
+            }, 300);
         }, 3000);
     }
 }

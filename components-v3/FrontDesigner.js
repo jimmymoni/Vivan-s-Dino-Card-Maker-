@@ -304,6 +304,38 @@ class FrontDesignerV3 {
         }
     }
 
+    // Build prompt for front card design generation
+    buildFrontCardPrompt(styleVariation, index) {
+        return `Create a professional trading card FRONT design template with these specifications:
+
+CARD DETAILS:
+- Player Name: ${this.state.playerName}
+- Deck Title: ${this.state.deckTitle}
+- Card Dimensions: 2.5 inches wide x 3.5 inches tall (portrait orientation)
+
+DESIGN STYLE:
+${styleVariation}
+
+LAYOUT REQUIREMENTS:
+- Top section: Display deck title "${this.state.deckTitle}" in bold, eye-catching typography
+- Center section: Circular or rounded frame for player photo (leave space for photo overlay)
+- Bottom section: Display player name "${this.state.playerName}" in prominent text
+- Use the uploaded style reference image as inspiration for colors, textures, and overall aesthetic
+
+ARTISTIC DIRECTION:
+- Create a complete, polished front card design
+- Professional trading card game aesthetic (like Pokemon, Magic: The Gathering, or sports cards)
+- Bold, vibrant colors that work well for printing
+- Include decorative elements, borders, or patterns that match the style
+- Design should feel cohesive with the style reference provided
+- Leave the center photo area as a semi-transparent circle/oval placeholder
+
+OUTPUT:
+Generate a complete card front design ready to be used as a template. The design should be print-ready quality with rich colors and professional polish.
+
+VARIATION ${index + 1} of 5 - Make this unique from the other variations.`;
+    }
+
     // Generate Variations
     async generateVariations() {
         if (this.state.isGenerating) return;
@@ -326,26 +358,63 @@ class FrontDesignerV3 {
 
         try {
             const variationStyles = [
-                'modern gradient design with bold typography',
-                'vintage retro style with textured background',
-                'minimalist clean design with geometric patterns',
-                'dynamic action-oriented with angular shapes',
-                'elegant sophisticated with ornate borders'
+                'Modern gradient design with bold typography, vibrant colors, and sleek contemporary aesthetic',
+                'Vintage retro style with textured background, aged paper effect, and classic card game feel from the 1990s',
+                'Minimalist clean design with geometric patterns, simple shapes, and elegant negative space',
+                'Dynamic action-oriented design with angular shapes, energetic composition, and bold diagonal elements',
+                'Elegant sophisticated design with ornate borders, decorative flourishes, and premium luxury aesthetic'
             ];
 
+            // Get style reference data
+            const styleRefData = this.styleRefSection.getStyleData();
+            const styleRefBase64 = styleRefData.imageData ? styleRefData.imageData.split(',')[1] : null;
+
+            // Set reference image in API if available
+            if (styleRefBase64) {
+                await this.geminiAPI.setReferenceImage(styleRefBase64);
+            }
+
             for (let i = 0; i < 5; i++) {
-                // Generate placeholder for now
-                const variation = {
-                    index: i,
-                    style: variationStyles[i],
-                    imageData: await this.generatePlaceholderVariation(i)
-                };
+                try {
+                    console.log(`Generating variation ${i + 1}/5: ${variationStyles[i]}`);
 
-                this.state.variations.push(variation);
-                this.initVariationsDisplaySection();
+                    // Build prompt for this variation
+                    const prompt = this.buildFrontCardPrompt(variationStyles[i], i);
 
-                // Simulate API delay
-                await new Promise(resolve => setTimeout(resolve, 500));
+                    // Call Gemini API to generate the design
+                    const imageData = await this.geminiAPI.generateDinosaurImage(
+                        prompt,
+                        styleRefBase64 ? true : false, // Use reference if available
+                        `front-${i}` // Cache key
+                    );
+
+                    const variation = {
+                        index: i,
+                        style: variationStyles[i],
+                        imageData: imageData
+                    };
+
+                    this.state.variations.push(variation);
+                    this.initVariationsDisplaySection();
+
+                    console.log(`✓ Variation ${i + 1}/5 generated successfully`);
+
+                } catch (error) {
+                    console.warn(`Failed to generate variation ${i + 1}, using placeholder:`, error);
+
+                    // Fall back to placeholder if API fails
+                    const variation = {
+                        index: i,
+                        style: variationStyles[i],
+                        imageData: await this.generatePlaceholderVariation(i)
+                    };
+
+                    this.state.variations.push(variation);
+                    this.initVariationsDisplaySection();
+                }
+
+                // Small delay between API calls to avoid rate limiting
+                await new Promise(resolve => setTimeout(resolve, 1000));
             }
 
             this.showToast('All designs generated! Pick your favorite.', 'success');
@@ -402,9 +471,7 @@ class FrontDesignerV3 {
         this.initCardDetailsSection();
         this.initGenerateVariationsSection();
 
-        this.showToast('Front design locked! Ready to make dino cards!', 'success');
-
-        // Notify parent
+        // Notify parent (parent app will show the toast notification)
         if (this.onDesignLocked) {
             this.onDesignLocked(this.getFrontDesignData());
         }
